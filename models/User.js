@@ -6,7 +6,8 @@ const userSchema = new mongoose.Schema({
   password: { type: String, required: true },
   level: { type: Number, default: 1 },
   streak: { type: Number, default: 0 },
-  lastActive: { type: Date, default: Date.now },
+  lastActive: { type: Date, default: null },
+  longestStreak: { type: Number, default: 0 },
 }, { timestamps: true });
 
 module.exports = mongoose.model('User', userSchema);
