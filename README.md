@@ -27,3 +27,67 @@ npm install
 ### Environment Variables
 
 Create a `.env` file in the root:
+
+
+
+
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+PORT=5000
+
+
+
+### Run the server
+
+```bash
+# Development
+npm run dev
+
+# Production
+npm start
+```
+
+## API Endpoints
+
+### Auth
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/auth/signup` | Register a new user |
+| POST | `/api/auth/login` | Login and get JWT token |
+
+### Streak
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/streak/ping` | Update daily streak |
+| GET | `/api/streak/me` | Get current streak info |
+
+### Level
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/level/levelup` | Level up the current user |
+| GET | `/api/level/me` | Get current level |
+
+## Project Structure
+
+
+
+levelup-backend/
+├── config/
+│   └── db.js
+├── models/
+│   └── User.js
+├── routes/
+│   ├── auth.js
+│   ├── streak.js
+│   └── level.js
+├── middleware/
+│   └── authMiddleware.js
+├── .env
+└── server.js
+
+
+
+
+## License
+
+MIT
